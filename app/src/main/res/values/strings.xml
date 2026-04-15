@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">Banquor</string>
     <string name="tv_banquor">Banquor</string>
+    <string name="inicio">Inicio</string>
+    <string name="explorar">Explorar</string>
+    <string name="alertas">Alertas</string>
+    <string name="perfil">Perfil</string>
 </resources>

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_banquor">Banquor</string>
+    <string name="inicio">Inicio</string>
+    <string name="explorar">Explorar</string>
+    <string name="alertas">Alertas</string>
+    <string name="perfil">Perfil</string>
 </resources>

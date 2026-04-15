@@ -14,6 +14,14 @@
 
         <activity
             android:name=".ui.autenticacion.SplashActivity"
+            android:exported="true" />
+
+        <activity android:name=".ui.autenticacion.IniciarSesionActivity" />
+        <activity android:name=".ui.autenticacion.RegistroActivity" />
+        <activity android:name=".ui.autenticacion.OnboardingActivity" />
+
+        <activity
+            android:name=".ui.principal.FeedPrincipalActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -21,11 +29,6 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ui.autenticacion.IniciarSesionActivity" />
-        <activity android:name=".ui.autenticacion.RegistroActivity" />
-        <activity android:name=".ui.autenticacion.OnboardingActivity" />
-
-        <activity android:name=".ui.principal.FeedPrincipalActivity" />
         <activity android:name=".ui.principal.BusquedaActivity" />
         <activity android:name=".ui.principal.ResultadosBusquedaActivity" />
 
