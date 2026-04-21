@@ -9,6 +9,6 @@
       android:translateY="-31.2">
     <path
         android:pathData="M0,0h96v96h-96z"
-         android:fillColor="#FAF3E8"/>
+        android:fillColor="@color/white"/>
   </group>
 </vector>

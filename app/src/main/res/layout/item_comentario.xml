@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginBottom="16dp">
+
+    <ImageView
+        android:id="@+id/img_avatar_comentario"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:src="@drawable/user_profile_placeholder"
+        android:contentDescription="Avatar comentario" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_usuario_comentario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Marco Rossi"
+            android:textColor="@color/text"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_bold"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tv_tiempo_comentario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hace 8m"
+            android:textColor="@color/cafe"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter" />
+
+        <TextView
+            android:id="@+id/tv_texto_comentario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="¡Se ve increíble!"
+            android:textColor="@color/text"
+            android:textSize="13sp"
+            android:fontFamily="@font/inter" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_likes_comentario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="5"
+        android:textColor="@color/text"
+        android:textSize="12sp"
+        android:fontFamily="@font/inter_bold" />
+</LinearLayout>

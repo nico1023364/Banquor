@@ -8,5 +8,10 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="primary">#f24a07</color>
+    <color name="text">#2C1810</color>
+    <color name="hint_color">#CCCCCC</color>
+    <color name="strokes_inputs">#EDD9B8</color>
+    <color name="cafe">#6B3F28</color>
+    <color name="secondary">#C4622D</color>
 
 </resources>

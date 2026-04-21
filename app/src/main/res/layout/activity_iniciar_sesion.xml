@@ -1,6 +1,216 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.autenticacion.IniciarSesionActivity">
 
-</FrameLayout>
+
+
+        <ImageView
+            android:id="@+id/logo_login"
+            android:layout_width="100dp"
+            android:layout_height="100sp"
+            android:layout_marginTop="50sp"
+            app:srcCompat="@mipmap/ic_launcher" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/inter_bold"
+        android:text="@string/bienvenido_de_nuevo"
+        android:textAlignment="center"
+        android:textStyle="bold"
+        android:textColor="@color/text"
+        android:textSize="25dp" />
+
+    <TextView
+        android:layout_width="250sp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/inter"
+        android:lineHeight="20sp"
+        android:text="@string/inicia_sesi_n_para_descubrir_nuevos_sabores"
+        android:textAlignment="center"
+        android:textColor="@color/text"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30sp">
+        <TextView
+            android:layout_width="318sp"
+            android:layout_height="wrap_content"
+            android:text="@string/lebel_user"
+            android:textStyle="bold"
+            android:layout_marginBottom="5sp"
+            android:textColor="@color/cafe"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter_bold"/>
+
+            <EditText
+                android:id="@+id/in_correo"
+                android:layout_width="318sp"
+                android:layout_height="60dp"
+                android:layout_marginBottom="20sp"
+                android:background="@drawable/style_input"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:fontFamily="@font/inter"
+                android:ems="10"
+                android:hint="@string/hint_text_user"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:textColor="@color/text"
+                android:textColorHint="@color/hint_color"
+                />
+
+        <TextView
+            android:layout_width="318sp"
+            android:layout_height="wrap_content"
+            android:text="@string/label_pass"
+            android:textStyle="bold"
+            android:textColor="@color/cafe"
+            android:textSize="12sp"
+            android:layout_marginBottom="5sp"
+            android:fontFamily="@font/inter_bold"/>
+            <EditText
+                android:id="@+id/in_contrasena"
+                android:layout_width="318sp"
+                android:layout_height="60dp"
+                android:background="@drawable/style_input"
+                android:paddingStart="15dp"
+                android:textColor="@color/text"
+                android:paddingEnd="15dp"
+                android:textColorHint="@color/hint_color"
+                android:hint="··········"
+                android:fontFamily="@font/inter"
+                android:ems="10"
+                android:inputType="textPassword"
+                />
+
+        <TextView
+            android:id="@+id/in_recuperar_contrasena"
+            android:layout_width="318sp"
+            android:layout_marginTop="15sp"
+            android:layout_height="wrap_content"
+            android:text="@string/olvidaste_tu_contrase_a"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:textSize="14sp"
+            android:textAlignment="textEnd"
+            android:fontFamily="@font/inter_bold"/>
+
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_inicio"
+        android:layout_width="318dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="15dp"
+        android:fontFamily="@font/inter_bold"
+        android:text="@string/comenzar"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:elevation="10dp"
+        android:translationZ="20dp"
+        app:backgroundTint="@color/secondary"
+        app:cornerRadius="60dp"
+        />
+
+    <TextView
+        android:layout_width="318sp"
+        android:layout_height="wrap_content"
+        android:text="@string/o_continuar_con"
+        android:textStyle="bold"
+        android:textAlignment="center"
+        android:textColor="@color/cafe"
+        android:textSize="14sp"
+        android:layout_marginTop="20sp"
+        android:fontFamily="@font/inter_bold"/>
+
+    <LinearLayout
+        android:id="@+id/btn_google"
+        android:layout_width="150dp"
+        android:layout_height="55dp"
+        android:background="@drawable/button_google_login"
+        android:orientation="horizontal"
+        android:layout_marginTop="15sp"
+        android:paddingStart="20sp"
+        android:gravity="center"
+        >
+
+        <ImageView
+            android:id="@+id/logo_google"
+            android:layout_width="10dp"
+            android:layout_height="30sp"
+            android:layout_weight="1"
+            app:srcCompat="@drawable/icon_google" />
+
+        <TextView
+            android:id="@+id/tv_login_google"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAlignment="center"
+            android:fontFamily="@font/inter_bold"
+            android:text="@string/Google"
+            android:textColor="@color/text"
+            android:textSize="15sp" />
+
+    </LinearLayout>
+
+
+    <TextView
+        android:id="@+id/login_huella"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/inter_bold"
+        android:text="@string/ingresar_con_huella"
+        android:textColor="@color/primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="30sp"
+        android:gravity="center">
+
+
+        <TextView
+            android:id="@+id/tv_noCuenta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/tiro_devanagari_hindi"
+            android:text="@string/tv_noCuenta_login"
+            android:textColor="@color/black"
+            android:layout_marginEnd="10sp"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            />
+
+        <TextView
+            android:id="@+id/in_tv_registrate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_bold"
+            android:text="@string/tv_regsitrar_login"
+            android:textColor="@color/primary"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            />
+    </LinearLayout>
+
+
+</LinearLayout>

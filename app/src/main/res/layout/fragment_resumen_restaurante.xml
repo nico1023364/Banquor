@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tv_nombre_restaurante_resumen"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="La Trattoria"
+        android:textColor="@color/text"
+        android:textStyle="bold"
+        android:textSize="28sp"
+        android:fontFamily="@font/inter_bold" />
+
+    <TextView
+        android:id="@+id/tv_subtitulo_restaurante_resumen"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Cocina Italiana"
+        android:textColor="@color/cafe"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Aquí luego irá el detalle completo del restaurante."
+        android:textColor="@color/text"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter" />
+
+    <Button
+        android:id="@+id/btn_ir_menu"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="32dp"
+        android:text="Ver menú"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/secondary" />
+
+    <Button
+        android:id="@+id/btn_ir_fotos"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:text="Ver fotos"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/secondary" />
+
+</LinearLayout>

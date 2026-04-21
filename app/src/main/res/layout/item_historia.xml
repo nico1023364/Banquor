@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="72dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="12dp"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <FrameLayout
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/bg_story_ring"
+        android:padding="3dp">
+
+        <ImageView
+            android:id="@+id/img_historia"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_story_avatar"
+            android:clipToOutline="true"
+            android:contentDescription="Historia"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/user_profile_placeholder" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tv_nombre_historia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textSize="12sp"
+        android:textColor="@color/cafe"
+        android:fontFamily="@font/inter_bold"
+        tools:text="Elena" />
+</LinearLayout>

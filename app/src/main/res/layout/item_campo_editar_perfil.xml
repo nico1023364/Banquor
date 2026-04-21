@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_label_campo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:fontFamily="@font/inter_bold"
+        android:textColor="@color/cafe"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:text="Nombre" />
+
+    <EditText
+        android:id="@+id/et_valor_campo"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/style_input"
+        android:fontFamily="@font/inter"
+        android:paddingStart="14dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp"
+        android:textColor="@color/text"
+        android:textColorHint="@color/hint_color"
+        android:textSize="14sp" />
+
+</LinearLayout>

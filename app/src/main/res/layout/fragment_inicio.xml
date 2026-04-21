@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/app_name"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:textColor="@color/text"
+            android:fontFamily="@font/inter_bold" />
+
+        <ImageView
+            android:id="@+id/btn_alertas"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="16dp"
+            android:src="@drawable/icon_noti"
+            android:contentDescription="Alertas" />
+
+        <ImageView
+            android:id="@+id/img_perfil"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/user_profile_placeholder"
+            android:contentDescription="Perfil" />
+    </LinearLayout>
+
+    <!-- Historias -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_historias"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="10dp"
+        android:clipToPadding="false"
+        tools:listitem="@layout/item_historia" />
+
+    <!-- Feed -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_publicaciones"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp"
+        android:clipToPadding="false"
+        tools:listitem="@layout/item_publicacion" />
+
+</LinearLayout>

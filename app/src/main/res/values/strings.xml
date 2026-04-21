@@ -5,4 +5,36 @@
     <string name="explorar">Explorar</string>
     <string name="alertas">Alertas</string>
     <string name="perfil">Perfil</string>
+    <string name="descubre_comparte_saborea">Descubre, Comparte, Saborea.</string>
+    <string name="comenzar">Comenzar</string>
+    <string name="ya_tienes_cuenta_inicia_sesi_n">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="bienvenido_de_nuevo">Bienvenido de Nuevo</string>
+    <string name="inicia_sesi_n_para_descubrir_nuevos_sabores">Inicia sesión para descubrir nuevos sabores</string>
+    <string name="hint_text_user">tu@email.com</string>
+    <string name="lebel_user">Correo eletrónico</string>
+    <string name="label_pass">Contraseña</string>
+    <string name="iniciar_sesi_n">Iniciar Sesión</string>
+    <string name="olvidaste_tu_contrase_a">¿Olvidaste tu contraseña?</string>
+    <string name="Google">Google</string>
+    <string name="ingresar_con_huella">Ingresar con Huella</string>
+    <string name="tv_noCuenta_login">¿No tienes Cuenta?</string>
+    <string name="tv_regsitrar_login">Registrate</string>
+    <string name="description_register">Únete a nuestra comunidad de amantes de la comida</string>
+    <string name="nombre_completo">Nombre Completo</string>
+    <string name="hint_nombre_register">ej. Alejandro García</string>
+    <string name="confirmar_contrase_a">Confirmar Contraseña</string>
+    <string name="unirse_a_banquor">Unirse a Banquor</string>
+    <string name="imagen_del_producto">Imagen del producto</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="continuar">Continuar</string>
+    <string name="omitir">Omitir</string>
+    <string name="qu_te_gusta_comer">¿Qué te gusta comer?</string>
+    <string name="selecciona_tus_preferencias_para_personalizar_tu_experiencia">Selecciona tus preferencias para personalizar tu experiencia</string>
+    <string name="ver">Ver</string>
+    <string name="volver">Volver</string>
+    <string name="men">Menú</string>
+    <string name="ver_en_mapa">Ver en Mapa</string>
+    <string name="title_activity_detalle_publicacion">DetallePublicacionActivity</string>
+    <string name="o_continuar_con">o continuar con</string>
 </resources>
