@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="14dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="14dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/tv_bandera_idioma"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🇪🇸"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/tv_nombre_idioma"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:text="Español"
+        android:textColor="@color/text"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/inter_bold" />
+
+    <ImageView
+        android:id="@+id/img_check_idioma"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:src="@drawable/ic_check_simple"
+        android:visibility="gone"
+        android:contentDescription="Seleccionado" />
+</LinearLayout>

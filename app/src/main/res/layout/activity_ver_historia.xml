@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <!-- Imagen fondo -->
+    <ImageView
+        android:id="@+id/img_historia_completa"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/post_pizza"
+        android:contentDescription="Historia"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Gradiente top -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:background="@drawable/bg_gradient_top"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Gradiente bottom -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@drawable/bg_gradient_bottom"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Progress bar -->
+    <ProgressBar
+        android:id="@+id/pb_historia"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@drawable/bg_progress_historia"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Header: avatar + nombre + tiempo + close -->
+    <LinearLayout
+        android:id="@+id/header_historia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        app:layout_constraintTop_toBottomOf="@id/pb_historia">
+
+        <ImageView
+            android:id="@+id/img_avatar_historia"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/user_profile_placeholder"
+            android:contentDescription="Avatar" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_usuario_historia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Elena Fisher"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold" />
+
+            <TextView
+                android:id="@+id/tv_tiempo_historia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hace 2h"
+                android:textColor="#E0FFFFFF"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_cerrar_historia"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_close_dark"
+            app:tint="@color/white"
+            android:contentDescription="Cerrar" />
+    </LinearLayout>
+
+    <!-- Tag restaurante (bottom) -->
+    <LinearLayout
+        android:id="@+id/tag_restaurante_historia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_tag_restaurante_historia"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/responder_bar">
+
+        <TextView
+            android:id="@+id/tv_nombre_restaurante_historia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="La Trattoria"
+            android:textColor="@color/text"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_bold" />
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_star_filled"
+            app:tint="@color/secondary"
+            android:contentDescription="Rating" />
+
+        <TextView
+            android:id="@+id/tv_rating_restaurante_historia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="4.8"
+            android:textColor="@color/secondary"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_bold" />
+    </LinearLayout>
+
+    <!-- Barra responder -->
+    <LinearLayout
+        android:id="@+id/responder_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="20dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input_responder"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="14dp">
+
+            <EditText
+                android:id="@+id/et_responder_historia"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:hint="Responder a Elena…"
+                android:textColorHint="#CCFFFFFF"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:imeOptions="actionSend"
+                android:inputType="text"
+                android:fontFamily="@font/inter" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_enviar_respuesta_historia"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_send_circular"
+            android:src="@drawable/ic_send"
+            android:contentDescription="Enviar" />
+    </LinearLayout>
+
+    <!-- Toques para avanzar -->
+    <View
+        android:id="@+id/tap_prev"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_historia"
+        app:layout_constraintBottom_toTopOf="@id/tag_restaurante_historia"
+        app:layout_constraintEnd_toStartOf="@id/tap_next"
+        app:layout_constraintHorizontal_weight="1" />
+
+    <View
+        android:id="@+id/tap_next"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_historia"
+        app:layout_constraintBottom_toTopOf="@id/tag_restaurante_historia"
+        app:layout_constraintStart_toEndOf="@id/tap_prev"
+        app:layout_constraintHorizontal_weight="2" />
+</androidx.constraintlayout.widget.ConstraintLayout>

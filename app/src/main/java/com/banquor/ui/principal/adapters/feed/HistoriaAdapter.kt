@@ -10,7 +10,8 @@ import com.banquor.R
 import com.banquor.ui.principal.model.feed.Historia
 
 class HistoriaAdapter(
-    private val historias: List<Historia>
+    private val historias: List<Historia>,
+    private val onHistoriaClick: (Historia, Int) -> Unit = { _, _ -> }
 ) : RecyclerView.Adapter<HistoriaAdapter.HistoriaViewHolder>() {
 
     inner class HistoriaViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -30,5 +31,6 @@ class HistoriaAdapter(
         val historia = historias[position]
         holder.imagen.setImageResource(historia.imagenRes)
         holder.nombre.text = historia.nombre
+        holder.itemView.setOnClickListener { onHistoriaClick(historia, position) }
     }
 }

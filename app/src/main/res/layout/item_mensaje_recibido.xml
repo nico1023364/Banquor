@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginBottom="12dp"
+    android:gravity="bottom">
+
+    <ImageView
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/user_profile_placeholder"
+        android:scaleType="centerCrop"
+        android:contentDescription="Avatar" />
+
+    <TextView
+        android:id="@+id/tv_mensaje_recibido"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:maxWidth="260dp"
+        android:background="@drawable/bg_burbuja_mensaje_recibido"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp"
+        android:textColor="@color/text"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter" />
+</LinearLayout>

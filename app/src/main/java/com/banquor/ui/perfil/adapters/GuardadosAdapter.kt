@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
@@ -11,57 +12,62 @@ import com.banquor.R
 import com.banquor.ui.perfil.model.EstadoGuardado
 import com.banquor.ui.perfil.model.Guardado
 
-class GuardadosAdapter : RecyclerView.Adapter<GuardadosAdapter.GuardadoViewHolder>() {
+class GuardadosAdapter(
+    private val onClick: (Guardado) -> Unit = {},
+    private val onBookmarkClick: (Guardado) -> Unit = {}
+) : RecyclerView.Adapter<GuardadosAdapter.VH>() {
 
-    private val guardados = mutableListOf<Guardado>()
+    private val items = mutableListOf<Guardado>()
 
-    inner class GuardadoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val tvEstado: TextView = itemView.findViewById(R.id.tv_estado_guardado)
-        val tvNombre: TextView = itemView.findViewById(R.id.tv_nombre_guardado)
-        val tvCategoria: TextView = itemView.findViewById(R.id.tv_categoria_guardado)
-        val tvRating: TextView = itemView.findViewById(R.id.tv_rating_guardado)
-        val imgBookmark: ImageView = itemView.findViewById(R.id.img_bookmark_guardado)
+    inner class VH(v: View) : RecyclerView.ViewHolder(v) {
+        val imgFondo: ImageView = v.findViewById(R.id.img_fondo_guardado)
+        val tvEstado: TextView = v.findViewById(R.id.tv_estado_guardado)
+        val tvNombre: TextView = v.findViewById(R.id.tv_nombre_guardado)
+        val tvCategoria: TextView = v.findViewById(R.id.tv_categoria_guardado)
+        val tvRating: TextView = v.findViewById(R.id.tv_rating_texto_guardado)
+        val rating: LinearLayout = v.findViewById(R.id.tv_rating_guardado)
+        val imgBookmark: ImageView = v.findViewById(R.id.img_bookmark_guardado)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GuardadoViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_guardado, parent, false)
-        return GuardadoViewHolder(view)
-    }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH =
+        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_guardado, parent, false))
 
-    override fun getItemCount(): Int = guardados.size
+    override fun getItemCount(): Int = items.size
 
-    override fun onBindViewHolder(holder: GuardadoViewHolder, position: Int) {
-        val item = guardados[position]
+    override fun onBindViewHolder(holder: VH, position: Int) {
+        val g = items[position]
+        val ctx = holder.itemView.context
 
-        holder.tvNombre.text = item.nombre
-        holder.tvCategoria.text = item.categoria
-        holder.tvRating.text = item.rating
+        if (g.imagenRes != 0) holder.imgFondo.setImageResource(g.imagenRes)
+        else holder.imgFondo.setImageResource(R.drawable.post_pizza)
 
-        when (item.estado) {
-            EstadoGuardado.VISITADO -> {
-                holder.tvEstado.text = "Visitado"
-                holder.tvEstado.setBackgroundResource(R.drawable.bg_estado_visitado)
-                holder.tvEstado.setTextColor(
-                    ContextCompat.getColor(holder.itemView.context, R.color.white)
-                )
-            }
+        holder.tvNombre.text = g.nombre
+        holder.tvCategoria.text = g.categoria
 
-            EstadoGuardado.PENDIENTE -> {
-                holder.tvEstado.text = "Pendiente"
-                holder.tvEstado.setBackgroundResource(R.drawable.bg_estado_pendiente)
-                holder.tvEstado.setTextColor(
-                    ContextCompat.getColor(holder.itemView.context, R.color.text)
-                )
-            }
+        // Rating: ocultar si no hay
+        if (g.rating == "—" || g.rating.isBlank()) {
+            holder.rating.visibility = View.GONE
+        } else {
+            holder.rating.visibility = View.VISIBLE
+            holder.tvRating.text = g.rating
         }
 
-        holder.imgBookmark.setImageResource(R.drawable.ic_bookmark_saved)
+        // Estado: visitado / pendiente
+        if (g.estado == EstadoGuardado.VISITADO) {
+            holder.tvEstado.text = "Visitado"
+            holder.tvEstado.setBackgroundResource(R.drawable.bg_estado_visitado)
+            holder.tvEstado.setTextColor(ContextCompat.getColor(ctx, R.color.white))
+        } else {
+            holder.tvEstado.text = "Pendiente"
+            holder.tvEstado.setBackgroundResource(R.drawable.bg_estado_pendiente)
+            holder.tvEstado.setTextColor(ContextCompat.getColor(ctx, R.color.white))
+        }
+
+        holder.itemView.setOnClickListener { onClick(g) }
+        holder.imgBookmark.setOnClickListener { onBookmarkClick(g) }
     }
 
     fun submitList(nuevaLista: List<Guardado>) {
-        guardados.clear()
-        guardados.addAll(nuevaLista)
-        notifyDataSetChanged()
+        items.clear(); items.addAll(nuevaLista); notifyDataSetChanged()
     }
 }

@@ -55,12 +55,28 @@ class InicioFragment : Fragment(R.layout.fragment_inicio) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Botón de mensajes → abre Bandeja de Mensajes
+        view.findViewById<android.widget.ImageView>(R.id.btn_mensajes_inicio).setOnClickListener {
+            startActivity(Intent(requireContext(), com.banquor.ui.mensajes.BandejaMensajesActivity::class.java))
+        }
+
         val recyclerHistorias = view.findViewById<RecyclerView>(R.id.recycler_historias)
         val recyclerPublicaciones = view.findViewById<RecyclerView>(R.id.recycler_publicaciones)
 
         recyclerHistorias.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        recyclerHistorias.adapter = HistoriaAdapter(historias)
+        recyclerHistorias.adapter = HistoriaAdapter(historias) { _, position ->
+            val intent = android.content.Intent(
+                requireContext(),
+                com.banquor.ui.social.VerHistoriaActivity::class.java
+            )
+            // Las historias están indexadas 1, 2, 3... en el repo
+            intent.putExtra(
+                com.banquor.ui.social.VerHistoriaActivity.EXTRA_HISTORIA_ID,
+                position + 1
+            )
+            startActivity(intent)
+        }
 
         recyclerPublicaciones.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)

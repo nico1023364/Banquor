@@ -13,9 +13,11 @@ enum class EstadoGuardado {
 
 data class Guardado(
     val id: Int,
+    val restauranteId: Int = 0,
     val tipo: TipoGuardado,
     val nombre: String,
     val categoria: String,
     val rating: String,
-    val estado: EstadoGuardado
+    val estado: EstadoGuardado,
+    val imagenRes: Int = 0
 )

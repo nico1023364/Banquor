@@ -6,5 +6,6 @@ data class Comentario(
     val avatarRes: Int,
     val tiempo: String,
     val texto: String,
-    val likes: Int
+    val likes: Int,
+    val likeMarcado: Boolean = false
 )

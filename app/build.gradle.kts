@@ -69,4 +69,5 @@ dependencies {
     implementation(libs.supabase.auth)
     implementation(libs.ktor.client.android)
     implementation(libs.kotlinx.serialization.json)
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
 }

@@ -79,6 +79,15 @@ class RegistroActivity : AppCompatActivity() {
                 SupabaseClient.client.auth.signUpWith(Email) {
                     email = correo
                     password = contrasena
+                    data = kotlinx.serialization.json.buildJsonObject {
+                        put("nombre", kotlinx.serialization.json.JsonPrimitive(nombre))
+                        put("username", kotlinx.serialization.json.JsonPrimitive(
+                            "@" + correo.substringBefore("@")
+                        ))
+                        put("bio", kotlinx.serialization.json.JsonPrimitive(""))
+                        put("ubicacion", kotlinx.serialization.json.JsonPrimitive(""))
+                        put("sitioWeb", kotlinx.serialization.json.JsonPrimitive(""))
+                    }
                 }
 
                 Toast.makeText(

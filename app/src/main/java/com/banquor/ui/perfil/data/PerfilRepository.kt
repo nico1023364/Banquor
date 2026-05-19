@@ -11,6 +11,7 @@ object PerfilRepository {
     private var perfilActual = PerfilUsuario(
         nombre = "Jessica Miller",
         username = "@jessicam",
+        email = "jessica.m@ejemplo.com",
         bio = "Descripcion test",
         sitioWeb = "",
         ubicacion = "Ciudad de México",

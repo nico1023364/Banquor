@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:id="@+id/img_avatar_usuario"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/user_profile_placeholder"
+        android:scaleType="centerCrop"
+        android:contentDescription="Avatar" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_nombre_usuario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_bold"
+            tools:text="Marco Rossi" />
+
+        <TextView
+            android:id="@+id/tv_username_usuario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/cafe"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter"
+            tools:text="@marcorossi" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btn_seguir_usuario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="92dp"
+        android:gravity="center"
+        android:paddingStart="14dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="8dp"
+        android:background="@drawable/bg_chip_siguiendo"
+        android:textColor="@color/text"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/inter_bold"
+        android:clickable="true"
+        android:focusable="true"
+        tools:text="Siguiendo" />
+</LinearLayout>

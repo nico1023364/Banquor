@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -12,36 +14,44 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Banquor">
-        <activity
-            android:name=".ui.perfil.CambiarContrasenaActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.autenticacion.SplashActivity"
-            android:exported="true">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyC00ANbYVZPuL_mJe9f38_RZPFpG1GNlao" />
+
+        <activity android:name=".ui.perfil.CambiarContrasenaActivity" android:exported="false" />
+        <activity android:name=".ui.autenticacion.SplashActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".ui.autenticacion.IniciarSesionActivity"
-            android:exported="false" />
+        <activity android:name=".ui.autenticacion.IniciarSesionActivity" android:exported="false" />
         <activity android:name=".ui.autenticacion.RegistroActivity" />
         <activity android:name=".ui.autenticacion.onboarding.OnboardingActivity" />
-        <activity
-            android:name=".ui.principal.FeedPrincipalActivity"
-            android:exported="true" />
+        <activity android:name=".ui.principal.FeedPrincipalActivity" android:exported="true" />
         <activity android:name=".ui.principal.BusquedaActivity" />
         <activity android:name=".ui.principal.ResultadosBusquedaActivity" />
+        <activity android:name=".ui.principal.MapaActivity" />
+        <activity android:name=".ui.social.VerHistoriaActivity" />
+        <activity android:name=".ui.social.ReportarContenidoActivity" />
+        <activity android:name=".ui.social.CrearListaActivity" />
         <activity android:name=".ui.restaurantes.DetalleRestauranteActivity" />
+        <activity android:name=".ui.restaurantes.AgregarRestauranteActivity" />
         <activity android:name=".ui.restaurantes.EscribirResenaActivity" />
         <activity android:name=".ui.perfil.EditarPerfilActivity" />
+        <activity android:name=".ui.perfil.ConfiguracionActivity" />
+        <activity android:name=".ui.perfil.NotificacionesAjustesActivity" />
+        <activity android:name=".ui.perfil.PrivacidadSeguridadActivity" />
+        <activity android:name=".ui.perfil.IdiomaActivity" />
+        <activity android:name=".ui.perfil.CentroAyudaActivity" />
+        <activity android:name=".ui.mensajes.BandejaMensajesActivity" />
+        <activity android:name=".ui.mensajes.ChatActivity" />
+        <activity android:name=".ui.mensajes.SeguidoresActivity" />
         <activity android:name=".ui.publicaciones.DetallePublicacionActivity" />
 
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
     </application>
-
 </manifest>

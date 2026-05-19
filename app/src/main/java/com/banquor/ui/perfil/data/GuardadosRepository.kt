@@ -1,5 +1,6 @@
 package com.banquor.ui.perfil.data
 
+import com.banquor.R
 import com.banquor.ui.perfil.model.EstadoGuardado
 import com.banquor.ui.perfil.model.FiltroGuardado
 import com.banquor.ui.perfil.model.Guardado
@@ -7,55 +8,19 @@ import com.banquor.ui.perfil.model.TipoGuardado
 
 object GuardadosRepository {
 
-    private val guardados = listOf(
-        Guardado(
-            id = 1,
-            tipo = TipoGuardado.RESTAURANTE,
-            nombre = "La Trattoria",
-            categoria = "Italiana",
-            rating = "4.8",
-            estado = EstadoGuardado.VISITADO
-        ),
-        Guardado(
-            id = 2,
-            tipo = TipoGuardado.RESTAURANTE,
-            nombre = "El Rincón del Mar",
-            categoria = "Mariscos",
-            rating = "4.6",
-            estado = EstadoGuardado.PENDIENTE
-        ),
-        Guardado(
-            id = 3,
-            tipo = TipoGuardado.RESTAURANTE,
-            nombre = "Café de la Esquina",
-            categoria = "Cafetería",
-            rating = "4.9",
-            estado = EstadoGuardado.VISITADO
-        ),
-        Guardado(
-            id = 4,
-            tipo = TipoGuardado.RESTAURANTE,
-            nombre = "Burger Joint",
-            categoria = "Americana",
-            rating = "4.4",
-            estado = EstadoGuardado.PENDIENTE
-        ),
-        Guardado(
-            id = 5,
-            tipo = TipoGuardado.RESENA,
-            nombre = "Mi reseña en La Trattoria",
-            categoria = "Reseña",
-            rating = "5.0",
-            estado = EstadoGuardado.VISITADO
-        ),
-        Guardado(
-            id = 6,
-            tipo = TipoGuardado.LISTA,
-            nombre = "Brunch favoritos",
-            categoria = "Lista personalizada",
-            rating = "—",
-            estado = EstadoGuardado.VISITADO
-        )
+    private val guardados = mutableListOf(
+        Guardado(1, 1, TipoGuardado.RESTAURANTE, "La Trattoria", "Italiana", "4.8",
+            EstadoGuardado.VISITADO, R.drawable.post_pizza),
+        Guardado(2, 3, TipoGuardado.RESTAURANTE, "El Rincón del Mar", "Mariscos", "4.6",
+            EstadoGuardado.PENDIENTE, R.drawable.post_pizza),
+        Guardado(3, 2, TipoGuardado.RESTAURANTE, "Café de la Esquina", "Cafetería", "4.9",
+            EstadoGuardado.VISITADO, R.drawable.post_dessert),
+        Guardado(4, 5, TipoGuardado.RESTAURANTE, "Burger Joint", "Americana", "4.4",
+            EstadoGuardado.PENDIENTE, R.drawable.post_pizza),
+        Guardado(5, 1, TipoGuardado.RESENA, "Mi reseña en La Trattoria", "Reseña", "5.0",
+            EstadoGuardado.VISITADO, R.drawable.post_pizza),
+        Guardado(6, 0, TipoGuardado.LISTA, "Brunch favoritos", "Lista personalizada", "—",
+            EstadoGuardado.VISITADO, R.drawable.post_dessert)
     )
 
     fun obtenerFiltros(): MutableList<FiltroGuardado> {
@@ -68,5 +33,9 @@ object GuardadosRepository {
 
     fun obtenerGuardados(tipo: TipoGuardado): List<Guardado> {
         return guardados.filter { it.tipo == tipo }
+    }
+
+    fun toggleGuardado(id: Int) {
+        guardados.removeAll { it.id == id }
     }
 }

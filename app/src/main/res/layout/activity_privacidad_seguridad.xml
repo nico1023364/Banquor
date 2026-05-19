@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FAF4EA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp">
+
+        <ImageButton
+            android:id="@+id/btn_atras_priv"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/back_button"
+            android:contentDescription="@string/volver" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/privacidad_seguridad"
+            android:textColor="@color/text"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <!-- CUENTA -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="@string/cuenta"
+                android:textColor="@color/cafe"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card_config_item"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <include layout="@layout/item_switch_notif"
+                    android:id="@+id/row_cuenta_privada" />
+
+                <View style="@style/SeparadorConfig" />
+
+                <include layout="@layout/item_switch_notif"
+                    android:id="@+id/row_estado_linea" />
+            </LinearLayout>
+
+            <!-- ACTIVIDAD -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="4dp"
+                android:text="@string/actividad_seccion"
+                android:textColor="@color/cafe"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card_config_item"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <include layout="@layout/item_switch_notif"
+                    android:id="@+id/row_rest_visitados" />
+
+                <View style="@style/SeparadorConfig" />
+
+                <include layout="@layout/item_switch_notif"
+                    android:id="@+id/row_compartir_ubic" />
+            </LinearLayout>
+
+            <!-- SEGURIDAD -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="4dp"
+                android:text="@string/seguridad"
+                android:textColor="@color/cafe"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card_config_item"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <include layout="@layout/item_switch_notif"
+                    android:id="@+id/row_dos_factores" />
+
+                <View style="@style/SeparadorConfig" />
+
+                <LinearLayout
+                    android:id="@+id/row_sesiones_activas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/sesiones_activas"
+                            android:textColor="@color/text"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/inter_bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/sesiones_activas_desc"
+                            android:textColor="@color/cafe"
+                            android:textSize="11sp"
+                            android:fontFamily="@font/inter" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="Ver" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TUS DATOS -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="4dp"
+                android:text="@string/tus_datos"
+                android:textColor="@color/cafe"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold" />
+
+            <Button
+                android:id="@+id/btn_descargar_datos"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_boton_secondary"
+                android:text="@string/descargar_mis_datos"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:fontFamily="@font/inter_bold" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

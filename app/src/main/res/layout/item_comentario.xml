@@ -19,42 +19,93 @@
         android:layout_marginStart="10dp"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tv_usuario_comentario"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Marco Rossi"
-            android:textColor="@color/text"
-            android:textStyle="bold"
-            android:fontFamily="@font/inter_bold"
-            android:textSize="13sp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/tv_tiempo_comentario"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Hace 8m"
-            android:textColor="@color/cafe"
-            android:textSize="12sp"
-            android:fontFamily="@font/inter" />
+            <TextView
+                android:id="@+id/tv_usuario_comentario"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Marco Rossi"
+                android:textColor="@color/secondary"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold"
+                android:textSize="13sp" />
+
+            <ImageView
+                android:id="@+id/btn_like_comentario"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_heart_outline_small"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Me gusta" />
+
+            <TextView
+                android:id="@+id/tv_likes_comentario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="5"
+                android:textColor="@color/cafe"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter_bold" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tv_texto_comentario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:text="¡Se ve increíble!"
             android:textColor="@color/text"
             android:textSize="13sp"
             android:fontFamily="@font/inter" />
-    </LinearLayout>
 
-    <TextView
-        android:id="@+id/tv_likes_comentario"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="5"
-        android:textColor="@color/text"
-        android:textSize="12sp"
-        android:fontFamily="@font/inter_bold" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp">
+
+            <TextView
+                android:id="@+id/tv_tiempo_comentario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hace 8m"
+                android:textColor="@color/cafe"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter" />
+
+            <TextView
+                android:id="@+id/btn_me_gusta_comentario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="Me gusta"
+                android:textColor="@color/cafe"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/btn_responder_comentario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="Responder"
+                android:textColor="@color/cafe"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>

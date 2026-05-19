@@ -4,12 +4,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.banquor.R
 import com.banquor.ui.perfil.model.EstadisticaPerfil
 
-class EstadisticaPerfilAdapter : RecyclerView.Adapter<EstadisticaPerfilAdapter.EstadisticaViewHolder>() {
+class EstadisticaPerfilAdapter(
+    private val onClick: ((position: Int, item: EstadisticaPerfil) -> Unit)? = null
+) : RecyclerView.Adapter<EstadisticaPerfilAdapter.EstadisticaViewHolder>() {
 
     private val estadisticas = mutableListOf<EstadisticaPerfil>()
 
@@ -32,6 +33,10 @@ class EstadisticaPerfilAdapter : RecyclerView.Adapter<EstadisticaPerfilAdapter.E
         holder.tvValor.text = item.valor
         holder.tvTitulo.text = item.titulo
         holder.divider.visibility = if (position == estadisticas.lastIndex) View.GONE else View.VISIBLE
+
+        holder.itemView.setOnClickListener {
+            onClick?.invoke(holder.adapterPosition, item)
+        }
     }
 
     fun submitList(nuevaLista: List<EstadisticaPerfil>) {

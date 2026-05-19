@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/secondary"
+    android:background="@color/white"
     android:gravity="center"
     android:orientation="vertical">
 
@@ -19,13 +19,13 @@
         android:id="@+id/description_inicio"
         android:layout_width="190dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="30sp"
-        android:textStyle="normal"
+        android:layout_marginTop="0sp"
+        android:textStyle="italic"
         android:fontFamily="@font/inter"
-        android:lineSpacingExtra="8sp"
+        android:lineSpacingExtra="5sp"
         android:text="@string/descubre_comparte_saborea"
         android:textAlignment="center"
-        android:textColor="@color/white"
+        android:textColor="@color/text"
         android:textSize="18sp" />
 
 
@@ -38,8 +38,8 @@
         android:text="@string/comenzar"
         android:textSize="13sp"
         android:textStyle="bold"
-        android:textColor="@color/primary"
-        app:backgroundTint="@color/white"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/secondary"
         app:cornerRadius="60dp"
         app:strokeColor="@color/white"
         app:strokeWidth="2dp"
@@ -50,9 +50,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8sp"
-        android:fontFamily="@font/inter"
+        android:fontFamily="@font/inter_bold"
         android:text="@string/ya_tienes_cuenta_inicia_sesi_n"
-        android:textColor="@color/white"
+        android:textColor="@color/text"
         android:textSize="15sp" />
 </LinearLayout>
 

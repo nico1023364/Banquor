@@ -6,7 +6,7 @@ import com.banquor.ui.publicaciones.model.PublicacionDetalle
 
 object PublicacionRepository {
 
-    private val publicaciones = listOf(
+    private val publicaciones = mutableListOf(
         PublicacionDetalle(
             id = 1,
             restauranteId = 1,
@@ -44,5 +44,26 @@ object PublicacionRepository {
 
     fun obtenerPublicacion(publicacionId: Int): PublicacionDetalle {
         return publicaciones.firstOrNull { it.id == publicacionId } ?: publicaciones.first()
+    }
+
+    fun agregarComentario(publicacionId: Int, texto: String, usuario: String = "Tú"): Comentario? {
+        val idx = publicaciones.indexOfFirst { it.id == publicacionId }
+        if (idx < 0) return null
+        val pub = publicaciones[idx]
+        val nuevoId = (pub.comentarios.maxOfOrNull { it.id } ?: 0) + 1
+        val nuevo = Comentario(
+            id = nuevoId,
+            usuario = usuario,
+            avatarRes = R.drawable.user_profile_placeholder,
+            tiempo = "Ahora",
+            texto = texto,
+            likes = 0
+        )
+        val nuevaLista = listOf(nuevo) + pub.comentarios
+        publicaciones[idx] = pub.copy(
+            comentarios = nuevaLista,
+            comentariosCount = pub.comentariosCount + 1
+        )
+        return nuevo
     }
 }

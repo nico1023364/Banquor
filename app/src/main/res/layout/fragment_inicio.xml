@@ -28,6 +28,14 @@
             android:fontFamily="@font/inter_bold" />
 
         <ImageView
+            android:id="@+id/btn_mensajes_inicio"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="16dp"
+            android:src="@drawable/ic_chat_outline"
+            android:contentDescription="Mensajes" />
+
+        <ImageView
             android:id="@+id/btn_alertas"
             android:layout_width="24dp"
             android:layout_height="24dp"

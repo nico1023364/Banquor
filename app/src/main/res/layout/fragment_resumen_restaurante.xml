@@ -1,58 +1,367 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@color/white"
-    android:padding="20dp">
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tv_nombre_restaurante_resumen"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="La Trattoria"
-        android:textColor="@color/text"
-        android:textStyle="bold"
-        android:textSize="28sp"
-        android:fontFamily="@font/inter_bold" />
-
-    <TextView
-        android:id="@+id/tv_subtitulo_restaurante_resumen"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="Cocina Italiana"
-        android:textColor="@color/cafe"
-        android:textSize="14sp"
-        android:fontFamily="@font/inter" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Aquí luego irá el detalle completo del restaurante."
-        android:textColor="@color/text"
-        android:textSize="14sp"
-        android:fontFamily="@font/inter" />
-
-    <Button
-        android:id="@+id/btn_ir_menu"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="32dp"
-        android:text="Ver menú"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:backgroundTint="@color/secondary" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-    <Button
-        android:id="@+id/btn_ir_fotos"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="12dp"
-        android:text="Ver fotos"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:backgroundTint="@color/secondary" />
+        <!-- HERO OSCURO -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero_restaurante"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="28dp">
 
-</LinearLayout>
+            <ImageButton
+                android:id="@+id/btn_atras_detalle"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start|top"
+                android:background="@drawable/bg_icono_circular_secundario"
+                android:src="@drawable/back_button"
+                android:contentDescription="@string/volver" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|top"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btn_compartir_detalle"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_icono_circular_secundario"
+                    android:src="@drawable/ic_share"
+                    android:contentDescription="@string/compartir" />
+
+                <ImageButton
+                    android:id="@+id/btn_favorito_detalle"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_icono_circular_secundario"
+                    android:src="@drawable/ic_heart_outline"
+                    android:contentDescription="@string/favorito" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginTop="56dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_nombre_restaurante_resumen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="La Trattoria"
+                        android:textColor="@color/white"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_bold" />
+
+                    <TextView
+                        android:id="@+id/tv_subtitulo_restaurante_resumen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Cocina italiana · $$$"
+                        android:textColor="#F2E3CC"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/inter" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_boton_redondeado_naranja"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_star_filled"
+                        android:contentDescription="Rating" />
+
+                    <TextView
+                        android:id="@+id/tv_rating_detalle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="4.8"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- CHIPS DE ACCIÓN -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="24dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="8dp"
+            android:weightSum="3">
+
+            <LinearLayout
+                android:id="@+id/chip_abierto"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_chip_accion"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_clock"
+                    android:contentDescription="@string/abierto_ahora" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/abierto_ahora"
+                    android:textColor="@color/text"
+                    android:textSize="11sp"
+                    android:fontFamily="@font/inter_bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/chip_distancia"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_chip_accion"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_location"
+                    android:contentDescription="Distancia" />
+
+                <TextView
+                    android:id="@+id/tv_distancia_detalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="1.2 km"
+                    android:textColor="@color/text"
+                    android:textSize="11sp"
+                    android:fontFamily="@font/inter_bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/chip_llamar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_chip_accion"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_phone"
+                    android:contentDescription="@string/llamar" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/llamar"
+                    android:textColor="@color/text"
+                    android:textSize="11sp"
+                    android:fontFamily="@font/inter_bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ⬇ NUEVO: Botones de acceso rápido Ver Menú / Ver Galería ⬇ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="24dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="24dp"
+            android:weightSum="2">
+
+            <Button
+                android:id="@+id/btn_ir_menu"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="@string/ver_menu"
+                android:backgroundTint="@color/secondary"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter_bold" />
+
+            <Button
+                android:id="@+id/btn_ir_fotos"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:backgroundTint="@color/secondary"
+                android:text="@string/ver_galeria"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter_bold" />
+        </LinearLayout>
+
+        <!-- SECCIÓN UBICACIÓN -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/ubicacion"
+            android:textColor="@color/text"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_bold" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="24dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <fragment
+                android:id="@+id/map_mini_detalle"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/tv_direccion_detalle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="24dp"
+            android:text="@string/direccion_demo"
+            android:textColor="@color/cafe"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter" />
+
+        <!-- BOTÓN CÓMO LLEGAR (ahora secondary) -->
+        <Button
+            android:id="@+id/btn_como_llegar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="24dp"
+            android:backgroundTint="@color/secondary"
+            android:text="@string/como_llegar"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:fontFamily="@font/inter_bold" />
+
+        <!-- HEADER RESEÑAS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/tv_resenas_titulo_detalle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Reseñas (128)"
+                android:textColor="@color/text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold" />
+
+            <LinearLayout
+                android:id="@+id/btn_ver_todas_resenas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ver_todo"
+                    android:textColor="@color/secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_bold" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="4dp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:contentDescription="Ver todo" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ⬇ NUEVO: Lista de 2 reseñas preview ⬇ -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_resenas_preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="24dp"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+    </LinearLayout>
+</ScrollView>

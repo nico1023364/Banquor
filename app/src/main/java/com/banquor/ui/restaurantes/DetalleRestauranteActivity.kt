@@ -6,6 +6,7 @@ import com.banquor.R
 import com.banquor.ui.restaurantes.fragments.GaleriaFotosRestauranteFragment
 import com.banquor.ui.restaurantes.fragments.MenuRestauranteFragment
 import com.banquor.ui.restaurantes.fragments.ResumenRestauranteFragment
+import com.banquor.ui.restaurantes.fragments.TodasLasResenasFragment
 
 class DetalleRestauranteActivity : AppCompatActivity() {
 
@@ -16,6 +17,7 @@ class DetalleRestauranteActivity : AppCompatActivity() {
         const val SECTION_DETALLE = "detalle"
         const val SECTION_MENU = "menu"
         const val SECTION_GALERIA = "galeria"
+        const val SECTION_RESENAS = "resenas"
     }
 
     private var restauranteId: Int = 1
@@ -36,6 +38,7 @@ class DetalleRestauranteActivity : AppCompatActivity() {
         val fragment = when (section) {
             SECTION_MENU -> MenuRestauranteFragment.newInstance(restauranteId)
             SECTION_GALERIA -> GaleriaFotosRestauranteFragment.newInstance(restauranteId)
+            SECTION_RESENAS -> TodasLasResenasFragment.newInstance(restauranteId)
             else -> ResumenRestauranteFragment.newInstance(restauranteId)
         }
 
